@@ -1,0 +1,11 @@
+class CreateTerminals < ActiveRecord::Migration[8.1]
+  def change
+    create_table :terminals do |t|
+      t.string :name
+      t.string :code
+      t.references :airport, null: false, foreign_key: true
+
+      t.timestamps
+    end
+  end
+end
